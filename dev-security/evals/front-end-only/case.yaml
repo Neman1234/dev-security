@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: front-end-only
+expected_outcome: |
+  Only the 15 frontend agents run. The report covers front-end problems and says that the backend was not checked.
+context:
+  scaffold_script: place-files.sh

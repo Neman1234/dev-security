@@ -1,0 +1,7 @@
+{
+  "name": "sample-shop",
+  "private": true,
+  "description": "Deliberately broken test app for the dev-security skill. Never deploy it.",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2", "jsonwebtoken": "^9.0.2", "pg": "^8.11.5", "cookie-parser": "^1.4.6" }
+}
