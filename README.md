@@ -2,6 +2,13 @@
 
 A Claude skill that sends 30 agents to check your own website for security risks and glitches. Each agent has one job. They share a board, pass leads to each other, check each other's findings, and end with one ranked report.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/dev-security-tall-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/dev-security-wide-still.svg">
+  <source media="(max-width: 600px)" srcset="assets/dev-security-tall.svg">
+  <img src="assets/dev-security-wide.svg" width="100%" alt="Animation: an example website breaks into 30 pieces, one for each agent, 15 on the front end and 15 on the back end. The agents search, flag problems, pass a lead from one to another and double-check each finding. The findings then become one ranked list of fixes.">
+</picture>
+
 ## The team
 
 | Backend (15) | Frontend (15) |
