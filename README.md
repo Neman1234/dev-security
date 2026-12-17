@@ -147,6 +147,8 @@ python3 -m unittest discover tests
 
 `dev-security/evals/` holds test cases and a small, deliberately broken shop to practise on. Never put that shop online.
 
+`directory-edition/` is the version for Claude's plugin directory. It has the same 30 jobs as plain text, with no scripts, so it reviews code only and doesn't look at live sites. If you change a job in one version, change it in both.
+
 ## License
 
 [MIT](LICENSE)
