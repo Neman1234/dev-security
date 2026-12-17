@@ -1,0 +1,25 @@
+{
+  "name": "neman1234",
+  "description": "Claude skills by Neman1234",
+  "owner": {
+    "name": "Neman1234",
+    "url": "https://github.com/Neman1234"
+  },
+  "plugins": [
+    {
+      "name": "dev-security",
+      "displayName": "Dev Security",
+      "source": "./dev-security",
+      "description": "Sends 30 agents to check your own website's code: 15 on the back end, 15 on the front end. They share leads, double-check each finding and write one ranked report with fixes.",
+      "author": {
+        "name": "Neman1234",
+        "url": "https://github.com/Neman1234"
+      },
+      "homepage": "https://github.com/Neman1234/dev-security",
+      "repository": "https://github.com/Neman1234/dev-security",
+      "license": "MIT",
+      "category": "security",
+      "keywords": ["security", "code-review", "website", "agents", "frontend", "backend"]
+    }
+  ]
+}

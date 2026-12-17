@@ -41,7 +41,20 @@ F01 to F09 look for security risks. F10 to F15 look for glitches.
 
 ## Install
 
-For Claude Code:
+In Claude Code, run:
+
+```
+/plugin install dev-security --marketplace Neman1234/dev-security
+```
+
+On Claude Code older than 2.1.275, use two commands instead:
+
+```
+/plugin marketplace add Neman1234/dev-security
+/plugin install dev-security@neman1234
+```
+
+Or copy the skill in by hand:
 
 ```bash
 git clone https://github.com/Neman1234/dev-security.git
