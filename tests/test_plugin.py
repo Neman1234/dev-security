@@ -1,4 +1,4 @@
-"""Checks directory-edition/ against the rules Claude's plugin directory applies to
+"""Checks the plugin folder against the rules Claude's plugin directory applies to
 organizations that aren't Verified: text and images only, no scripts, no shell commands."""
 import json
 import re
@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EDITION = ROOT / "directory-edition"
+EDITION = ROOT / "dev-security"
 SKILL = EDITION / "skills" / "dev-security"
 FILES = [p for p in EDITION.rglob("*") if p.is_file() and p.name != ".DS_Store"]
 TEXT = [p for p in FILES if p.suffix != ".png"]
@@ -51,10 +51,22 @@ class DirectoryEdition(unittest.TestCase):
         self.assertEqual(manifest["name"], "dev-security")
         self.assertGreater(len((EDITION / "README.md").read_text().split()), 40)
 
-    def test_same_jobs_as_the_full_version(self):
-        for name in ("backend-agents.md", "frontend-agents.md"):
-            self.assertEqual(jobs(SKILL, name), jobs(ROOT / "dev-security", name))
-            self.assertEqual(len(jobs(SKILL, name)), 15)
+    def test_thirty_jobs(self):
+        expected = {"backend-agents.md": "B", "frontend-agents.md": "F"}
+        for name, team in expected.items():
+            ids = [line.split()[1] for line in jobs(SKILL, name)]
+            self.assertEqual(ids, [f"{team}{n:02d}" for n in range(1, 16)])
+
+    def test_marketplace_points_here(self):
+        market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
+        entry = market["plugins"][0]
+        self.assertEqual((entry["name"], entry["source"]), ("dev-security", "./dev-security"))
+        self.assertNotIn("skills", entry)
+        self.assertEqual(len(list(ROOT.rglob("SKILL.md"))), 1)
+
+    def test_evals_stay_outside_the_plugin(self):
+        cases = sorted(p.parent.name for p in (ROOT / "evals").glob("*/case.yaml"))
+        self.assertEqual(cases, ["front-end-only", "full-review-planted-shop", "someone-elses-site"])
 
     def test_files_named_in_the_skill_exist(self):
         for name in set(re.findall(r"references/([\w-]+\.md)", (SKILL / "SKILL.md").read_text())):

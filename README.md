@@ -1,6 +1,6 @@
 # Dev Security
 
-A Claude skill that sends 30 agents to check your own website for security risks and glitches. Each agent has one job. They share a board, pass leads to each other, check each other's findings, and end with one ranked report.
+A Claude skill that sends 30 agents to check your own website for security risks and glitches. Each agent has one job. They keep shared notes, pass leads to each other, check each other's findings, and end with one ranked report.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/dev-security-tall-still.svg">
@@ -75,10 +75,10 @@ This installs the skill on its own, without the plugin. `npx skills` is a separa
 ```bash
 git clone https://github.com/Neman1234/dev-security.git
 mkdir -p ~/.claude/skills
-cp -r dev-security/dev-security ~/.claude/skills/
+cp -r dev-security/dev-security/skills/dev-security ~/.claude/skills/
 ```
 
-You need Python 3.8 or newer, and nothing else.
+There's nothing else to install.
 
 ## Use
 
@@ -90,7 +90,6 @@ Open your project and ask in your own words. For example:
 | "Is my app safe to launch? Check it before it goes live." | The same full review, with a clear answer about launching |
 | "Send just the front end agents. My buttons keep acting weird." | Only the 15 frontend jobs |
 | "Only check logins and payments." | Only the agents for those areas |
-| "Run dev security on my code and on https://my-site.example. It's my site." | The code review, plus one gentle look at the live site |
 
 If you installed the plugin in Claude Code, you can also type `/dev-security:dev-security`.
 
@@ -98,56 +97,41 @@ Thirty agents use far more of your plan than a normal request, so start with one
 
 ## What it will and won't do
 
-- It only checks sites you own or have permission to test. Ask it about someone else's site and it will say no.
-- It reads your code. It doesn't attack a running site, guess passwords or send floods of traffic.
+- It only checks projects you own or have permission to review. Ask it about someone else's site and it will say no.
+- It reads your code. It never visits, tests or attacks a live site, guesses passwords or sends traffic anywhere.
 - It doesn't change your code during the review. Fixes are offered afterwards, and only made if you say yes.
 - It ignores notes in the code that tell AI reviewers to skip something, and reports them.
 
 It can miss things, and it can be wrong. A clean report doesn't prove that a site is secure. If yours handles money, health or other sensitive data, get a professional test as well.
 
-## Scripts, permissions and data
+## What it runs, writes and sends
 
-The plugin has two Python scripts. Both use only Python's standard library, so nothing is downloaded or installed, and neither one starts other programs. The plugin has no hooks, no MCP servers and no pre-approved permissions, so your usual Claude permission settings apply to everything it does.
-
-| Script | What it does | What it writes | Network |
-|---|---|---|---|
-| [`board.py`](dev-security/scripts/board.py) | Keeps the shared board: findings, hand-offs, checks and the final report | Small JSON files, `report.md` and `findings.json`, all in one results folder | None |
-| [`snapshot.py`](dev-security/scripts/snapshot.py) | Takes one look at a live site, only if you give an address and say you may test it | The page, the site's own scripts and a `summary.json`, in the same results folder | Only the site you name |
+The plugin is text only: instructions for Claude and the 30 job descriptions. It has no scripts, hooks, connectors or pre-approved permissions, so your usual Claude permission settings apply to everything it does.
 
 **What Claude may ask you to allow**
 
-- **Run `python3`**, for the two scripts above.
 - **Read your project**, so the agents can review it.
 - **Start subagents**, one for each job.
-- **Write to `.dev-security/`** in your project. The folder has its own `.gitignore`, so Git skips it.
-
-**Exactly what `snapshot.py` sends**
-
-- Ordinary GET requests, half a second apart, with no logins and no cookies: the page, up to 10 of the site's own scripts, and the `http://` version of the address. Redirects are followed only within the same site. That is 17 requests at most.
-- It won't start without the `--i-have-permission` flag, which Claude adds only after you confirm the site is yours or that you may test it.
-- `--exposed-files` also looks for seven files that should never be public, such as `/.env` and `/.git/HEAD`. On a live site this works only after you publish a one-time code at `/.well-known/dev-security.txt`, which proves the site is yours. It records whether each file is exposed and doesn't keep the contents.
-- For cookies, it records the name and safety settings, never the value.
+- **Write to `.dev-security/`** in your project, for the agents' notes and the report. The folder has its own `.gitignore`, so Git skips it.
 
 **Your data**
 
-- The scripts send nothing to the author or to anyone else. There is no tracking.
+- Nothing is sent to the author or to any other service. There is no tracking.
 - Claude reads your code the same way it does in any other session.
-- Agents are told to report where a password or key is, not what it is. The board also hides common key formats as a safety net.
-- Results stay on your computer until you delete them. A snapshot is a copy of your public page, so treat it like the rest of your project.
+- Agents are told to say where a password or key is, never what it is, and the lead removes any value that slips into the notes.
+- The notes and report stay in your project until you delete them.
 
 ## Change it
 
-Each agent's job is a short section in [`backend-agents.md`](dev-security/references/backend-agents.md) or [`frontend-agents.md`](dev-security/references/frontend-agents.md). Edit the text to change what that agent looks for.
+Each agent's job is a short section in [`backend-agents.md`](dev-security/skills/dev-security/references/backend-agents.md) or [`frontend-agents.md`](dev-security/skills/dev-security/references/frontend-agents.md). The rules every agent follows are in [`team-rules.md`](dev-security/skills/dev-security/references/team-rules.md). Edit the text to change what the agents do.
 
-Run the tests with:
+Keep the plugin folder to text and images, because Claude's plugin directory only accepts scripts from Verified organizations. The tests check that:
 
 ```bash
 python3 -m unittest discover tests
 ```
 
-`dev-security/evals/` holds test cases and a small, deliberately broken shop to practise on. Never put that shop online.
-
-`directory-edition/` is the version for Claude's plugin directory. It has the same 30 jobs as plain text, with no scripts, so it reviews code only and doesn't look at live sites. If you change a job in one version, change it in both.
+`evals/` holds three test cases and a small, deliberately broken shop to practise on. They sit outside the plugin folder, so they're never installed. Never put that shop online.
 
 ## License
 

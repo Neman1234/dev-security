@@ -10,7 +10,7 @@
       "name": "dev-security",
       "displayName": "Dev Security",
       "source": "./dev-security",
-      "description": "Sends 30 agents to check your own website's code: 15 on the back end, 15 on the front end. They share leads, double-check each finding and write one ranked report with fixes.",
+      "description": "Reviews your own website's code with 30 agents: 15 on the back end, 15 on the front end. They hand leads to each other, double-check every finding and write one ranked report with fixes. Reads code only and sends nothing anywhere.",
       "author": {
         "name": "Neman1234",
         "url": "https://github.com/Neman1234"
@@ -19,7 +19,14 @@
       "repository": "https://github.com/Neman1234/dev-security",
       "license": "MIT",
       "category": "security",
-      "keywords": ["security", "code-review", "website", "agents", "frontend", "backend"]
+      "keywords": [
+        "security",
+        "code-review",
+        "website",
+        "agents",
+        "frontend",
+        "backend"
+      ]
     }
   ]
 }
